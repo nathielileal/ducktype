@@ -1,0 +1,151 @@
+h1 {
+  color: #ffffff;
+  text-align: left;
+  margin-left: 10px;
+}
+
+body {
+  text-align: center;
+  background-color: #ffffff;
+}
+
+#centro {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  margin-left: 20px;
+}
+
+#titulo {
+  color: #ffffff;
+  background-color: #ffa12b;
+  font-size: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  border-radius: 5px;
+  margin-left: 20px;
+  margin-bottom: 5px;
+
+  border: 1px solid #1a0049;
+  width: 200px;
+}
+
+#lado {
+  text-align: left;
+  position: relative;
+  margin-left: 20px;
+}
+
+#principal {
+  background-color: #b8fc9d;
+  border-radius: 5px;
+  border: solid #1a0049 0.5px;
+  width: 900px;
+  height: 500px;
+  text-align: left;
+  
+  position: relative;
+}
+
+#pontuacao {
+  color: #ffffff;
+  background-color: #ffa12b;
+  font-size: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  border-radius: 5px;
+  padding-left: 5px;
+  padding: 10PX;
+  margin: 20px;
+  margin-top: 90px;
+  text-align: left;
+  border: 1px solid #1a0049;
+}
+
+#tempo {
+  color: #ffffff;
+  background-color: #ffa12b;
+  font-size: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  border-radius: 5px;
+  padding-left: 5px;
+  padding: 10PX;
+  margin-bottom: 55px;
+  border: 1px solid #1a0049;
+  margin: 10;
+  margin-left: 20px;
+}
+
+
+#alvopato {
+  width: 130px;
+  margin-left: 30px;
+  margin-bottom: 30px;
+}
+
+#inputusuario {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 100px;
+  padding: 10px;
+  width: 600px;
+ 
+  margin-left: 140px;
+}
+
+.button {
+  position: relative;
+  margin: 20px;
+  margin-top: 19px;
+}
+
+.button a {
+  color: white;
+  font-family: Helvetica, sans-serif;
+  font-weight: bold;
+  font-size: 20px;
+  text-align: center;
+  text-decoration: none;
+  background-color: #ffa12b;
+  display: block;
+  position: relative;
+  padding: 10px 20px;
+
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  text-shadow: 0px 1px 0px #944949;
+  filter: dropshadow(color=#000, offx=0px, offy=1px);
+
+  -webkit-box-shadow: inset 0 1px 0 #ffe5c4, 0 10px 0 #915100;
+  -moz-box-shadow: inset 0 1px 0 #ffe5c4, 0 10px 0 #915100;
+  box-shadow: inset 0 1px 0 #ffe5c4, 0 10px 0 #915100;
+
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  border-radius: 5px;
+}
+
+.button a:active {
+  top: 10px;
+  background-color: #f78900;
+
+  -webkit-box-shadow: inset 0 1px 0 #ffe5c4, inset 0 -3px 0 #915100;
+  -moz-box-shadow: inset 0 1px 0 #ffe5c4, inset 0 -3px 0 #915100;
+  box-shadow: inset 0 1px 0 #ffe5c4, inset 0 -3px 0 #915100;
+}
+
+.button:after {
+  content: "";
+  height: 100%;
+  width: 100%;
+  padding: 4px;
+  position: absolute;
+  bottom: -15px;
+  left: -4px;
+  z-index: -1;
+  background-color: #1a0049;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  border-radius: 5px;
+}

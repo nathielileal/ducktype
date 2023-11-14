@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da digitação</title>
+   
+    <link rel="stylesheet" href="../css/jogo.css">
+</head>
+
+<body>
+   <div id="titulo"> <h1>Comece a digitar!</h1> </div> 
+  <div id="centro">
+      <div id="principal">
+        <input type="text" id="inputusuario" placeholder="Digite a palavra:">
+
+      </div>
+          
+      
+      <div id="lado">
+          <div id="pontuacao">Pontuação:<span id="score"></span> </div>
+          
+          <div id="tempo">Tempo restante: <span id="temporestante">20</span> segundos</div>
+          <img src="imgs/alvopato.png"  id="alvopato" alt="quack!">
+              <div class="button" id="botao">
+                <a href="#">Começar!</a>
+              </div>
+        </div>   
+  </div>
+  <script src="../js/jogo.js"></script>
+</body>
+</html>
