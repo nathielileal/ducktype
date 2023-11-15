@@ -62,7 +62,7 @@
         die('problemas ao verificar cadastro' . mysqli_error($conn));
     }
 
-  mysqli_close($conn);
+  mysqli_close($conn);  
 ?>
 
 <!DOCTYPE html>
@@ -70,9 +70,11 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.18.0/font/bootstrap-icons.css">
+                
         <link type="text/css" rel="stylesheet" href="../css/estilo.css">
+        
         <title>DuckType</title>
     </head>
     <body>
@@ -152,6 +154,10 @@
         </div>
 
         <div class="botao_jogar text-center">
+            <div class="principal">
+                <p>jogar</p>
+            </div>
+            <div>
             <div>
                 <p class="jogar text-uppercase" style="color: orange; font-family: cursive; font-size: xx-large; width: 500px; height: 80px; margin-left: 520px; padding-top: 20px;"> pressione para jogar!</p>
             </div>
@@ -160,9 +166,10 @@
                     <img class="alvo" src="imgs/alvopato.png" style="width: 100px; height: 100px;">
                 </button> 
             </div>
+            </div>
         </div>
      
-        
+
         <footer class="footer text-center py-3 border-top navbar-fixed-bottom">
             <p>Desenvolvido por Maria Tereza Frank e Nathieli Leal &copy; 2023</p>
         </footer>
