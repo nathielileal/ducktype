@@ -1,13 +1,21 @@
 .titulo {
-    color: #40C057;
+    color: #b8fc9d;
+;
 }
 
 .btn-outline-custom {
-    border-color: #40C057;
-    color: #40C057;
+    border-color: #b8fc9d;
+    color: #b8fc9d;
 }
 
 .footer {
-    border-color: #40C057;
-    color: #40C057;
+    border-color: #b8fc9d;
+    color: #b8fc9d;
+}
+
+button.botao_jogar {
+    background-color: orange; 
+    border-radius: 10px; 
+    width: 300px; 
+    height: 30px;
 }
