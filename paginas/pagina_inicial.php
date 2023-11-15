@@ -69,18 +69,22 @@
 <html lang="pt-br">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-                
-        <link type="text/css" rel="stylesheet" href="../css/estilo.css">
         
-        <title>DuckType</title>
+        <link rel="stylesheet" href="css/pagina_inicial.css">
+
+        <link rel="icon" href="imgs/duck.png" type="image/x-icon">
+        <title>ducktype</title>
     </head>
     <body>
-        <div class="titulo d-flex align-items-center" style="padding: 20px; padding-left: 80px;">
+
+       <div class="d-flex align-items-center" style="padding: 20px; padding-left: 80px;">
             <img src="imgs/duck.png" style="width: 50px; height: 50px; margin-right: 10px"/>
-            <h1 class="display-6 w-50 h-10">ducktype</h1>
+            <h1 class="display-6 w-100">
+                <span class="nome green">duck</span><span class="nome orange">type</span>
+            </h1>
             <div class="container text-end">
                 <button type="button" class="btn btn-outline-custom" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
                 <button type="button" class="btn btn-outline-custom" data-bs-toggle="modal" data-bs-target="#cadastroModal">Criar conta</button>
@@ -153,28 +157,29 @@
             </div>
         </div>
 
-        <div class="botao_jogar text-center">
-            <div class="principal">
-                <p>jogar</p>
+        <div class="centro text-center">
+            <div class="informacao">
+                <h1 class="titulo">Jogo de digitação</h1>
+                <p class="explicacao">Explicação...</p>
             </div>
             <div>
-            <div>
-                <p class="jogar text-uppercase" style="color: orange; font-family: cursive; font-size: xx-large; width: 500px; height: 80px; margin-left: 520px; padding-top: 20px;"> pressione para jogar!</p>
-            </div>
-            <div>
-                <button class="botao_jogo text-uppercase" type="button" style="background-color: white; font-family: cursive; font-size: xx-large; width: 200px; height: 80px; border: none; margin-bottom: 50vh;" onclick="window.location.href='jogo.html'">
-                    <img class="alvo" src="imgs/alvopato.png" style="width: 100px; height: 100px;">
-                </button> 
-            </div>
+                <div>
+                    <p class="jogar text-uppercase"> pressione para jogar!</p>
+                </div>
+                <div>
+                    <button class="botao_jogo text-uppercase" type="button" onclick="window.location.href='jogo.html'">
+                        <img class="alvo" src="imgs/alvopato.png">
+                    </button> 
+                </div>
             </div>
         </div>
-     
 
         <footer class="footer text-center py-3 border-top navbar-fixed-bottom">
             <p>Desenvolvido por Maria Tereza Frank e Nathieli Leal &copy; 2023</p>
         </footer>
               
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-        <script src="../js/custom.js"></script>
+        
+        <script src="js/custom.js"></script>
     </body>
 </html>
