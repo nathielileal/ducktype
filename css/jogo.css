@@ -16,6 +16,17 @@ body {
   margin-left: 20px;
 }
 
+#divpalavra {
+text-align: center;
+}
+
+ #palavra {
+  color:#1a0049;
+  font-size: 100px;
+  text-align: center;
+  padding: 200px;
+ }
+
 #titulo {
   color: #ffffff;
   background-color: #ffa12b;
@@ -85,14 +96,13 @@ body {
 }
 
 #inputusuario {
-  position: absolute;
   bottom: 5px;
   left: 0;
-  width: 100px;
   padding: 10px;
   width: 600px;
- 
+  flex: 1;
   margin-left: 140px;
+  display: flex;
 }
 
 .button {
