@@ -1,0 +1,76 @@
+#top {
+    text-align: left;
+    padding-left: 20px;
+  }
+  
+  .perfil {
+    width: 20px; 
+    height: 30px; 
+    margin-right: 10px;
+  }
+  .botao_inicial {
+    background-color: white;
+    border: none; 
+  }
+  .nome {
+    display: inline-block;
+  }
+  
+  .green {
+    color: green;
+  }
+  
+  .orange {
+    color: orange;
+  }
+  
+  body {
+    text-align: center;
+    background-color: #ffffff;
+  }
+
+  #base {
+    text-align: center;
+    display: flex;
+
+  }
+#classificacao {
+    text-align: center;
+    display: flex;
+    background-color: aqua;
+}
+
+  #perfil {
+    background-color: #b8fc9d;
+    border-radius: 5px;
+    border: solid #1a0049 0.5px;
+    width: 90%;
+    height: 200px;
+    align-items: unset;
+    text-align: center;
+    position: relative;
+    justify-content: center;
+  }
+
+  #geral {
+    background-color: #ffdc68;
+    border-radius: 5px;
+    border: solid #1a0049 0.5px;
+    width: 400px;
+    height: 400px;
+    text-align: center;
+    position: relative;
+    justify-content: center;
+  }
+
+  #semanal {
+    background-color: #ffdc68;
+    border-radius: 5px;
+    border: solid #1a0049 0.5px;
+    width: 400px;
+    height: 400px;
+    text-align: center;
+    position: relative;
+    justify-content: center;
+
+  }

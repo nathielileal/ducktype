@@ -3,7 +3,8 @@ document.addEventListener('DOMContentLoaded', function() {
         var entrada = document.getElementById('inputusuario');
         var palavraescrita = document.getElementById('palavra');
         var tempoRestante = document.getElementById('tempoRestanteValor');
-        var score = 0;
+        var scoreSpan = document.getElementById('score');
+        score = 0;
         var tempodisponivel = 30;
         let comecou = false;
 
@@ -12,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 comecou = true;
                 tempodisponivel = 30;
                 score = 0;
+                entrada.style.display = "block";
                 atualizarpontuacao();
                 atualizartempo();
                 exibirPalavraAleatoria();
@@ -28,16 +30,22 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         function atualizarpontuacao() {
-            score.textContent = score;
-            tempodisponivel.textContent = tempodisponivel;
+            scoreSpan.textContent = score;
+            tempoRestante.textContent = tempodisponivel;
         }
+
 
         function atualizartempo() {
             tempoRestante.textContent = tempodisponivel;
         }
 
+        function atualizarScore(novoScore) {
+            score = novoScore;
+            scoreSpan.textContent = score;
+        }
+
         function exibirPalavraAleatoria() {
-            const palavras = ['patinho', 'lerolero', 'paralelepipedo', 'dinossauro', 'contexto', 'hipismo', 'patifaria', 'foca', 'cachorrinho', 'obsidiana', 'microchip', 'crocodilo', 'aramaico', 'chaleira', 'lontra'];
+            const palavras = ['patinho', 'lerolero', 'laranja', 'contexto', 'hipismo', 'patifaria', 'foca', 'teclado', 'canela', 'pato','bico','pena', 'obsidiana', 'microchip', 'crocodilo', 'aramaico', 'chaleira', 'lontra','quadro','circo','estojo','livro','novembro','pirilampo','vagalume','tecla','exceto','festinha'];
             const indice = Math.floor(Math.random() * palavras.length);
             const palavra = palavras[indice];
             palavraescrita.textContent = palavra;
@@ -51,14 +59,26 @@ document.addEventListener('DOMContentLoaded', function() {
                 score++;
                 entrada.value = '';
                 exibirPalavraAleatoria();
+                atualizarpontuacao();
             }
         }
 
         function fimdejogo() {
             comecou = false;
             palavraescrita.style.display = "none";
-            alert("acabou! sua pontuação final é: " + score);
+            entrada.style.display = "none";
+            sendInfoPhp();
         }
+        
+        async function sendInfoPhp() {
+            let pontuacao = score;
+            const dados = await fetch("retorno.php",{
+                method: "POST",
+                body: {pontuacao, email:"lala@lala"}
+            })
+        }
+
+
 
         function reiniciarJogo() {
             tempodisponivel = 30;

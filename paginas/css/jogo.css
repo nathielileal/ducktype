@@ -1,7 +1,27 @@
-h1 {
-  color: #ffffff;
+#top {
   text-align: left;
-  margin-left: 10px;
+  padding-left: 20px;
+}
+
+.perfil {
+  width: 20px; 
+  height: 30px; 
+  margin-right: 10px;
+}
+.botao_inicial {
+  background-color: white;
+  border: none; 
+}
+.nome {
+  display: inline-block;
+}
+
+.green {
+  color: green;
+}
+
+.orange {
+  color: orange;
 }
 
 body {
@@ -12,19 +32,22 @@ body {
 #centro {
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
-  margin-left: 20px;
+  text-align: center;
+  justify-content: center;
 }
 
 #divpalavra {
 text-align: center;
+margin-top: 20%;
+display: grid;
+justify-content: center;
 }
 
  #palavra {
   color:#1a0049;
   font-size: 100px;
   text-align: center;
-  padding: 200px;
+  padding-top: 200px;
  }
 
 #titulo {
@@ -44,18 +67,18 @@ text-align: center;
 #lado {
   text-align: left;
   position: relative;
-  margin-left: 20px;
+  margin-left: 10px;
 }
 
 #principal {
   background-color: #b8fc9d;
   border-radius: 5px;
   border: solid #1a0049 0.5px;
-  width: 900px;
+  width: 650px;
   height: 500px;
-  text-align: left;
-  
+  text-align: center;
   position: relative;
+  justify-content: center;
 }
 
 #pontuacao {
@@ -67,10 +90,11 @@ text-align: center;
   border-radius: 5px;
   padding-left: 5px;
   padding: 10PX;
-  margin: 20px;
-  margin-top: 90px;
+  margin-bottom: 10px;
+  
   text-align: left;
   border: 1px solid #1a0049;
+  width: 200px;
 }
 
 #tempo {
@@ -85,30 +109,27 @@ text-align: center;
   margin-bottom: 55px;
   border: 1px solid #1a0049;
   margin: 10;
-  margin-left: 20px;
+  
 }
 
 
 #alvopato {
   width: 130px;
-  margin-left: 30px;
-  margin-bottom: 30px;
+  
+  margin-bottom: 10px;
 }
 
 #inputusuario {
-  bottom: 5px;
-  left: 0;
-  padding: 10px;
-  width: 600px;
-  flex: 1;
-  margin-left: 140px;
-  display: flex;
+  padding: 8px;
+  width: 450px;
+  display: none;
 }
 
 .button {
   position: relative;
-  margin: 20px;
-  margin-top: 19px;
+
+  margin-top: 50px;
+  width: 150px;
 }
 
 .button a {
@@ -127,9 +148,9 @@ text-align: center;
   text-shadow: 0px 1px 0px #944949;
   filter: dropshadow(color=#000, offx=0px, offy=1px);
 
-  -webkit-box-shadow: inset 0 1px 0 #ffe5c4, 0 10px 0 #915100;
-  -moz-box-shadow: inset 0 1px 0 #ffe5c4, 0 10px 0 #915100;
-  box-shadow: inset 0 1px 0 #ffe5c4, 0 10px 0 #915100;
+  -webkit-box-shadow: inset 0 1px 0 #ffe5c4, 0 10px 0 rgb(223, 132, 14);
+  -moz-box-shadow: inset 0 1px 0 #ffe5c4, 0 10px 0 rgb(223, 132, 14);
+  box-shadow: inset 0 1px 0 #ffe5c4, 0 10px 0 rgb(223, 132, 14);
 
   -webkit-border-radius: 5px;
   -moz-border-radius: 5px;
@@ -140,22 +161,9 @@ text-align: center;
   top: 10px;
   background-color: #f78900;
 
-  -webkit-box-shadow: inset 0 1px 0 #ffe5c4, inset 0 -3px 0 #915100;
+  -webkit-box-shadow: inset 0 1px 0 #ffe5c4, inset 0 -3px 0 #000000;
   -moz-box-shadow: inset 0 1px 0 #ffe5c4, inset 0 -3px 0 #915100;
   box-shadow: inset 0 1px 0 #ffe5c4, inset 0 -3px 0 #915100;
 }
 
-.button:after {
-  content: "";
-  height: 100%;
-  width: 100%;
-  padding: 4px;
-  position: absolute;
-  bottom: -15px;
-  left: -4px;
-  z-index: -1;
-  background-color: #1a0049;
-  -webkit-border-radius: 5px;
-  -moz-border-radius: 5px;
-  border-radius: 5px;
-}
+
