@@ -1,4 +1,4 @@
-
+<?php ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,12 +13,12 @@
 
   <div class="d-flex align-items-center" style="padding: 20px; padding-left: 80px;" id="top">
     <button class="botao_inicial" type="button" onclick="window.location.href='pagina_inicial.php'">
-        <img src="imgs/duck.png" style="width: 50px; height: 50px; margin-right: 10px" alt="Home"/>
+        <img src="../imgs/duck.png" style="width: 50px; height: 50px; margin-right: 10px" alt="Home"/>
     </button> 
     <h1 class="display-6 w-100">
         <span class="nome green">duck</span><span class="nome orange">type</span>
-        <button class="botao_inicial" type="button" onclick="window.location.href='perfil.html'">
-            <img class="perfil" src="imgs/profile.png" alt="Perfil"/>
+        <button class="botao_inicial" type="button" onclick="window.location.href='perfil.php'">
+            <img class="perfil" src="../imgs/profile.png" alt="Perfil"/>
         </button> 
     </h1>
   </div>
@@ -34,7 +34,7 @@
           <div id="pontuacao">Pontuação:<span id="score"></span> </div>
           
           <div id="tempo">Tempo restante: <span id="tempoRestanteValor">30</span> segundos </div>
-          <img src="imgs/alvopato.png"  id="alvopato" alt="quack!">
+          <img src="../imgs/alvopato.png"  id="alvopato" alt="quack!">
               <div class="button" id="botao">
                 <a href="#">Começar!</a>
               </div>

@@ -31,46 +31,18 @@
 
   #base {
     text-align: center;
-    display: flex;
-
+    margin-right: 10%;
+    margin-left: 10%;
   }
-#classificacao {
-    text-align: center;
-    display: flex;
-    background-color: aqua;
-}
 
   #perfil {
     background-color: #b8fc9d;
     border-radius: 5px;
     border: solid #1a0049 0.5px;
-    width: 90%;
-    height: 200px;
-    align-items: unset;
-    text-align: center;
-    position: relative;
-    justify-content: center;
-  }
-
-  #geral {
-    background-color: #ffdc68;
-    border-radius: 5px;
-    border: solid #1a0049 0.5px;
-    width: 400px;
+    width: 70%;
     height: 400px;
-    text-align: center;
-    position: relative;
     justify-content: center;
+    font-family: Times, Times New Roman, serif;
   }
 
-  #semanal {
-    background-color: #ffdc68;
-    border-radius: 5px;
-    border: solid #1a0049 0.5px;
-    width: 400px;
-    height: 400px;
-    text-align: center;
-    position: relative;
-    justify-content: center;
-
-  }
+ 

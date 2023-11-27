@@ -29,6 +29,7 @@
   // sql to create table
   
    /*$sql = "create table usuario (
+    idiusuario int unsigned auto_increment primary key,
     nome varchar(50) not null,
     email varchar(50) not null,
     senha varchar(250) not null,
@@ -46,7 +47,7 @@
         idhistorico integer unsigned auto_increment primary key,
         email varchar(50) not null,
         foreign key (idpartida) references partida(idpartida),
-        foreign key (email) references usuario(email)
+        foreign key (idusuario) references usuario(idusuario)
        
     );"; */
 

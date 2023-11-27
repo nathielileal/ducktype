@@ -1,0 +1,57 @@
+body {
+    text-align: center;
+}
+
+#top {
+    text-align: left;
+    padding-left: 20px;
+  }
+
+  .green {
+    color: green;
+  }
+  
+  .orange {
+    color: orange;
+  }
+
+.perfil {
+    width: 20px; 
+    height: 30px; 
+    margin-right: 10px;
+  }
+  .botao_inicial {
+    background-color: white;
+    border: none; 
+  }
+  .nome {
+    display: inline-block;
+  }
+
+  #base {
+    font-size: 0; /* Remove espaçamento entre as divs devido ao inline-block */
+}
+
+#geral, #semanal {
+    display: inline-block;
+    vertical-align: top; /* Alinha as divs no topo */
+    font-size: 16px; /* Restaura o tamanho da fonte para o conteúdo interno */
+    width: 40%;
+    height: 500px;
+    margin-right: 10px; /* Espaçamento entre as divs, opcional */
+    box-sizing: border-box; /* Inclui borda e preenchimento na largura especificada */
+}
+
+#geral {
+    background-color: #b8fc9d;
+    border-radius: 5px;
+    border: solid #1a0049 0.5px;
+}
+
+#semanal {
+    background-color: #ffdc68;
+    border-radius: 5px;
+    border: solid #1a0049 0.5px;
+}
+
+
