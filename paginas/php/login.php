@@ -1,5 +1,5 @@
 <?php
-    //require('php/conexao.php'); 
+    include('../php/conexao.php'); 
     $usuario = $senha = "";
 ?>
 
@@ -11,7 +11,7 @@
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 
-        <link rel="stylesheet" href="../css/pagina_inicial.css">
+        <link rel="stylesheet" href="../css/logincadastro.css">
 
         <link rel="icon" href="../imgs/duck.png" type="image/x-icon">
         <title>ducktype</title>
@@ -59,3 +59,5 @@
         </div>
     </body>
 </html>
+
+<!--combinar input com bd, true=login autorizado senao erro_login_senha ok-->

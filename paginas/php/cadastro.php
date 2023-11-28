@@ -11,13 +11,13 @@
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 
-        <link rel="stylesheet" href="../css/pagina_inicial.css">
+        <link rel="stylesheet" href="../css/logincadastro.css">
 
         <link rel="icon" href="../imgs/duck.png" type="image/x-icon">
         <title>ducktype</title>
     </head>
     <body>
-
+    <div id="blocao">
         <div class="d-flex align-items-center" style="padding: 20px; padding-left: 80px;">
             <button class="botao_inicial" type="button" onclick="window.location.href='pagina_inicial.php'">
                 <img src="../imgs/duck.png" style="width: 50px; height: 50px; margin-right: 10px"/>
@@ -33,7 +33,7 @@
                 <hr class="linha">
                 <span id="msg-erro-cadastro"></span>
                 
-                <div class="mb-3 <?php if(!empty($erro_nome)){echo "has-error";}?>">
+                <div class="mb-2 <?php if(!empty($erro_nome)){echo "has-error";}?>">
                     <label for="nome" class="form_titulo col-form-label">Nome de usuário:</label>
                     <input required type="text" class="input form-control" id="nome" name="form_cadastro_nome" placeholder="Nome de usuário" value="<?php echo $nome ?>">
                     <div id="erro_nome">
@@ -71,5 +71,8 @@
                 </div>
             </form> 
         </div>
+
+
+</div>        
     </body>
 </html>

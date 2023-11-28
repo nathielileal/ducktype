@@ -130,7 +130,6 @@ body {
 .form_cadastro_bgd {
     background-color: #b8fc9d;
     display: flex;
-    margin-left: 550px;
     margin-right: 550px;
     margin-top: 80px;
     width: 400px;
@@ -157,3 +156,6 @@ body {
     text-align: center;
     padding: 0%;
 }
+
+
+

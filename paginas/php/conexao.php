@@ -1,6 +1,6 @@
 <?php 
-    require('../banco_dados/credentials.php');
-    require('php/validacao_form.php');
+    require('../php/credentials.php');
+    require('../php/validacao_form.php');
 
     $conn = mysqli_connect($servername,$username,$password,$dbname);
 

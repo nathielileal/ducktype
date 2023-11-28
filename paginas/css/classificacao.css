@@ -29,10 +29,31 @@ body {
   }
 
   #base {
-    font-size: 0; /* Remove espaçamento entre as divs devido ao inline-block */
+    font-size: 0; 
 }
 
-#geral, #semanal {
+#geral {
+    background-color: #fffbf4;
+    border-radius: 5px;
+    border: solid #1a0049 0.5px;
+    display: inline-block;
+    vertical-align: top; 
+    font-size: 16px; 
+    width: 40%;
+    height: 500px;
+    margin-right: 10px; 
+    box-sizing: border-box; 
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: green;
+    padding-top: 1%;
+
+}
+
+#semanal {
+  padding-top: 1%;
+    background-color: #fffbf4;
+    border-radius: 5px;
+    border: solid #1a0049 0.5px;
     display: inline-block;
     vertical-align: top; /* Alinha as divs no topo */
     font-size: 16px; /* Restaura o tamanho da fonte para o conteúdo interno */
@@ -40,18 +61,8 @@ body {
     height: 500px;
     margin-right: 10px; /* Espaçamento entre as divs, opcional */
     box-sizing: border-box; /* Inclui borda e preenchimento na largura especificada */
-}
-
-#geral {
-    background-color: #b8fc9d;
-    border-radius: 5px;
-    border: solid #1a0049 0.5px;
-}
-
-#semanal {
-    background-color: #ffdc68;
-    border-radius: 5px;
-    border: solid #1a0049 0.5px;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: green;
 }
 
 

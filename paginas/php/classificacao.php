@@ -1,6 +1,6 @@
 <?php 
-require('credentials.php');
-require('banco_dados.php');
+//require('credentials.php');
+//require('banco_dados.php');
 
 ?>
 
