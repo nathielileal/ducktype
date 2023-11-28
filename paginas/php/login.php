@@ -1,5 +1,5 @@
 <?php
-    include('../php/conexao.php'); 
+    require('banco-dados/conexao.php'); 
     $usuario = $senha = "";
 ?>
 
@@ -9,54 +9,61 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-
-        <link rel="stylesheet" href="../css/logincadastro.css">
-
         <link rel="icon" href="../imgs/duck.png" type="image/x-icon">
         <title>ducktype</title>
+
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+        <link rel="stylesheet" href="../css/login.css">
+
     </head>
     <body>
-        <div class="d-flex align-items-center" style="padding: 20px; padding-left: 80px;">
+        <div class="container-titulo d-flex align-items-center" >
             <button class="botao_inicial" type="button" onclick="window.location.href='pagina_inicial.php'">
-                <img src="../imgs/duck.png" style="width: 50px; height: 50px; margin-right: 10px"/>
+                <img class="titulo-icon" src="../imgs/duck.png" />
             </button>
             <h1 class="display-6 w-100">
                 <span class="nome green">duck</span><span class="nome orange">type</span>
             </h1>
         </div>
 
-        <div class="form_login_bgd">
-            <form id="form_login" method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-                <p class="dica">Faça seu login</p>
-                <hr class="linha">
-                <div class="mb-3 <?php if(!empty($erro_usuario)){echo "has-error";}?>">
-                    <label for="usuario" class="form_titulo col-form-label">
-                        Nome de usuário ou e-mail:
-                    </label>
-                    <br>
-                    <input required type="text" name="form_login_usuario" class="input form-control" id="email" placeholder="Nome de usuário ou e-mail" value="<?php echo $usuario ?>">
-                    <div id="erro_usuario"></div>
-                    <?php if (!empty($erro_usuario)): ?>
-                    <span class="help-block"><?php echo $erro_usuario ?></span>
-                    <?php endIf; ?>
-                </div>
+        <div class="conteudo">
+            <div class="container-cadastro">
+                <form id="form_cadastro" method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+                    <p class="dica">Faça seu login</p>
+                    <hr class="linha">
+                    <span id="msg-erro-cadastro"></span>
+                    
+                    <div class="col-md-12 mb-3 <?php if(!empty($erro_usuario)){echo "has-error";}?>">
+                        <label for="form-login-usuario" class="form-titulo col-form-label">Nome de usuário ou e-mail:</label>
+                        <input required type="text" name="form-login-usuario" class="input form-control" id="email" placeholder="Nome de usuário ou e-mail" value="<?php echo $usuario ?>">
+                        <div id="erro_usuario"></div>
+                        <?php if (!empty($erro_usuario)): ?>
+                        <span class="help-block"><?php echo $erro_usuario ?></span>
+                        <?php endIf; ?>
+                    </div>
                             
-                <div class="mb-3 <?php if(!empty($erro_senha)){echo "has-error";}?>">
-                    <label for="senha" class="form_titulo col-form-label">Senha:</label>
-                    <br>
-                    <input required type="text" name="form_login_senha" class="input form-control" id="senha" placeholder="Senha" value="<?php echo $senha ?>">
-                    <div id="erro_login_senha"></div>
-                    <?php if (!empty($erro_senha)): ?>
-                    <span class="help-block"><?php echo $erro_senha ?></span>
-                    <?php endIf; ?>
-                </div>
-                            
-                <div class="mb-3">
-                    <button type="submit" class="acessar btn btn-outline-custom btn-sm">Acessar</button>
-                </div>
-            </form> 
+                    <div class="col-md-12 mb-3 <?php if(!empty($erro_senha)){echo "has-error";}?>">
+                        <label for="form-login-senha" class="form_titulo col-form-label">Senha:</label>
+                        <br>
+                        <input required type="text" name="form-login-senha" class="input form-control" id="senha" placeholder="Senha" value="<?php echo $senha ?>">
+                        <div id="erro_login_senha"></div>
+                        <?php if (!empty($erro_senha)): ?>
+                        <span class="help-block"><?php echo $erro_senha ?></span>
+                        <?php endIf; ?>
+                    </div>
+                    
+                    <div class="col-md-12 mb-3">
+                        <button type="submit" class="acessar btn btn-outline-custom">Acessar</button>
+                    </div>
+                </form> 
+            </div>
+
+            <div>
+                <img class="imagem" src="../imgs/pato-andando.gif" />
+            </div>
         </div>
+
     </body>
 </html>
 

@@ -1,13 +1,3 @@
-body {
-    text-align: left;
-}
-
-.logincadastro {
-        position: fixed;
-        top: 20px; 
-        right: 20px;  
-}
-
 .botao_inicial {
     background-color: white;
     border: none; 
@@ -15,14 +5,10 @@ body {
 
 .nome {
     display: inline-block;
-    font-size: 125px;
-    margin-top: 10%;
-    margin-bottom: 0%;
 }
 
 .green {
     color: green;
-    text-align: center;
 }
 
 .orange {
@@ -36,18 +22,12 @@ body {
 
 .footer {
     color: green;
-        position: fixed;
-        bottom: 0;
-        width: 100%; 
-        height: 50px; 
-        text-align: center; 
-        border: 1px solid rgb(122, 122, 122);
-        padding: 1%;
 }
 
 .centro {
     display: flex;
-  margin-left: 7%;
+    margin-left: 200px;
+    margin-right: 200px;
 }
 
 .informacao {
@@ -55,16 +35,18 @@ body {
     border-radius: 5px;
     border: solid #1a0049 0.5px;
     width: 900px;
-    height: 30%;
-    text-align: left;
+    height: 500px;
+    text-align: center;
 }
 
+.titulo {
+    margin-top: 10px;
+    
+}
 
-
-#explicacao {
+.explicacao {
     text-align: start;
     margin: 30px;
-    font-family: sans-serif;
 }
   
 .jogar {
@@ -97,7 +79,7 @@ body {
     margin-right: 550px;
     margin-top: 100px;
     width: 400px;
-    height: 320px;
+    height: 500px;
     border-radius: 5px;
     border: solid #1a0049 0.5px;
 }
@@ -130,10 +112,11 @@ body {
 .form_cadastro_bgd {
     background-color: #b8fc9d;
     display: flex;
+    margin-left: 550px;
     margin-right: 550px;
     margin-top: 80px;
     width: 400px;
-    height: 400px;
+    height: 320px;
     border-radius: 5px;
     border: solid #1a0049 0.5px;
 }
@@ -143,19 +126,3 @@ body {
     height: 30px; 
     margin-right: 10px;
 }
-
-#descricao {
-    font-style: italic;
-    font-family: cursive;
-    margin-right: 25%;
-    margin-top: 0%;
-    padding-top: 0%;
-}
-
-#centro {
-    text-align: center;
-    padding: 0%;
-}
-
-
-
