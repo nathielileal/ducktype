@@ -1,6 +1,26 @@
+
 <?php
-    require('banco-dados/conexao.php'); 
+    require('banco-dados/credentials.php'); 
+    session_start();
     $usuario = $senha = "";
+    $erro_usuario = $erro_senha = "";
+    $conn = mysqli_connect($servername,$username,$password,$dbname);
+
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        $usuario = $_POST["form-login-usuario"];
+        $senha = $_POST["form-login-senha"];
+
+        $query = "SELECT * FROM usuario WHERE nome = '$usuario' AND senha = '$senha'";
+        $resultado = mysqli_query($conn, $query);
+
+        if (mysqli_num_rows($resultado) > 0) {
+            $_SESSION['usuario'] = $usuario; 
+            header("Location: home.php");
+            exit();
+        } else {
+            echo "Credenciais inválidas";
+        }
+    }
 ?>
 
 <!DOCTYPE html>
@@ -11,9 +31,7 @@
 
         <link rel="icon" href="../imgs/duck.png" type="image/x-icon">
         <title>ducktype</title>
-
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-
         <link rel="stylesheet" href="../css/login.css">
 
     </head>
@@ -35,7 +53,7 @@
                     <span id="msg-erro-cadastro"></span>
                     
                     <div class="col-md-12 mb-3 <?php if(!empty($erro_usuario)){echo "has-error";}?>">
-                        <label for="form-login-usuario" class="form-titulo col-form-label">Nome de usuário ou e-mail:</label>
+                        <label for="form-login-usuario" class="form-titulo col-form-label" id="nomeusu">Nome de usuário ou e-mail:</label>
                         <input required type="text" name="form-login-usuario" class="input form-control" id="email" placeholder="Nome de usuário ou e-mail" value="<?php echo $usuario ?>">
                         <div id="erro_usuario"></div>
                         <?php if (!empty($erro_usuario)): ?>

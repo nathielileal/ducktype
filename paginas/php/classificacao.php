@@ -1,4 +1,13 @@
 <?php 
+session_start();
+if (isset($_SESSION['usuario'])) {
+    $usuario_logado = $_SESSION['usuario'];
+    echo "alo, $usuario_logado!";
+} else {
+    header("Location: login.php");
+    exit();
+}
+
 //require('credentials.php');
 //require('banco_dados.php');
 
@@ -15,14 +24,11 @@
 </head>
 <body>
 <div class="d-flex align-items-center" style="padding: 20px; padding-left: 80px;" id="top">
-        <button class="botao_inicial" type="button" onclick="window.location.href='pagina_inicial.php'">
-            <img src="../imgs/duck.png" style="width: 50px; height: 50px; margin-right: 10px" alt="Home"/>
+        <button class="botao_inicial" type="button" onclick="window.location.href='home.php'">
+            <img src="../imgs/duck.png" style="width: 50px; height: 50px; margin-right: 10px;" alt="Home"/>
         </button> 
         <h1 class="display-6 w-100">
             <span class="nome green">duck</span><span class="nome orange">type</span>
-            <button class="botao_inicial" type="button" onclick="window.location.href='perfil.html'">
-                <img class="perfil" src="../imgs/profile.png" alt="Perfil"/>
-            </button> 
         </h1>
       </div> 
 

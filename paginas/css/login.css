@@ -34,10 +34,10 @@
 
 @media screen and (min-width: 600px) {
   .container-cadastro {
-      background-color: #b8fc9d;
-      width: 50%;
+    background-color: #fdf9ef;
+    width: 50%;
       height: 50%;
-      margin-left: 13%;
+      margin-left: 10%;
       border-width: 1px; 
       border-style: solid; 
       border-color: #1a0049;
@@ -54,8 +54,8 @@
 
 @media screen and (max-width: 500px) {
   .container-cadastro {
-      background-color: #b8fc9d;
-      width: 80%;
+    background-color: #b8fc9d;
+          width: 80%;
       height: 80%;
       margin-left: 13%;
       border-color: solid #1a0049 0.5px;
@@ -67,8 +67,8 @@
 }
 
 .dica {
-  font-family: cursive;
-  color: orange;
+  font-family:Arial, Helvetica, sans-serif;
+  color: green;
   font-size: x-large;
   text-align: center;
   padding-top: 2%;
@@ -85,6 +85,17 @@
 
 .btn-outline-custom {
   border-color: black;
-  color: orange;
+  color: green;
   font-weight: bold;
+  background-color: rgb(228, 228, 228);
+}
+
+.form_titulo {
+  font-family:Arial, Helvetica, sans-serif;
+  color: green; 
+}
+
+#nomeusu {
+  font-family:Arial, Helvetica, sans-serif;
+  color: green; 
 }

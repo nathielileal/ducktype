@@ -4,30 +4,29 @@ document.addEventListener('DOMContentLoaded', function() {
         var palavraescrita = document.getElementById('palavra');
         var tempoRestante = document.getElementById('tempoRestanteValor');
         var scoreSpan = document.getElementById('score');
-        score = 0;
+        var score = 0;
         var tempodisponivel = 30;
         let comecou = false;
 
-        function iniciarjogo() {
-            if (!comecou) {
-                comecou = true;
-                tempodisponivel = 30;
-                score = 0;
-                entrada.style.display = "block";
-                atualizarpontuacao();
-                atualizartempo();
-                exibirPalavraAleatoria();
-                const temporestante = setInterval(() => {
-                    tempodisponivel--;
-                    atualizartempo();
-                    if (tempodisponivel === 0) {
-                        clearInterval(temporestante);
-                        fimdejogo();
-                    }
-                }, 1000);
-            }
-            entrada.addEventListener('input', verificarDigitacao);
-        }
+
+        /*window.onload = function() {
+            var pontuacao = atualizarpontuacao();
+            
+            var form = document.createElement("form");
+            form.setAttribute("method", "POST");
+            form.setAttribute("action", "jogo.php");
+    
+            var pontuacaoInput = document.createElement("input");
+            pontuacaoInput.setAttribute("type", "hidden");
+            pontuacaoInput.setAttribute("name", "pontuacao");
+            pontuacaoInput.setAttribute("value", pontuacao);
+    
+            form.appendChild(pontuacaoInput);
+            document.body.appendChild(form);
+        
+            form.submit();
+        }; */
+
 
         function atualizarpontuacao() {
             scoreSpan.textContent = score;
@@ -39,10 +38,7 @@ document.addEventListener('DOMContentLoaded', function() {
             tempoRestante.textContent = tempodisponivel;
         }
 
-        function atualizarScore(novoScore) {
-            score = novoScore;
-            scoreSpan.textContent = score;
-        }
+
 
         function exibirPalavraAleatoria() {
             const palavras = ['patinho', 'lerolero', 'laranja', 'contexto', 'hipismo', 'patifaria', 'foca', 'teclado', 'canela', 'pato','bico','pena', 'obsidiana', 'microchip', 'crocodilo', 'aramaico', 'chaleira', 'lontra','quadro','circo','estojo','livro','novembro','pirilampo','vagalume','tecla','exceto','festinha'];
@@ -65,27 +61,63 @@ document.addEventListener('DOMContentLoaded', function() {
 
         function fimdejogo() {
             comecou = false;
+            clearInterval(temporestante);
             palavraescrita.style.display = "none";
             entrada.style.display = "none";
-            sendInfoPhp();
+            sendInfoPhp(score);
+            reiniciarJogo()
         }
         
-        async function sendInfoPhp() {
-            let pontuacao = score;
-            const dados = await fetch("retorno.php",{
-                method: "POST",
-                body: {pontuacao, email:"lala@lala"}
-            })
+        async function sendInfoPhp(pontuacao) {
+            const dados = new URLSearchParams();
+            dados.append('pontuacao', pontuacao);
+        
+            try {
+                const response = await fetch('jogo.php', {
+                    method: 'POST',
+                    body: dados,
+                });
+            } catch (error) {
+                console.error('Erro ao enviar pontuação:', error);
+            }
         }
 
 
 
         function reiniciarJogo() {
-            tempodisponivel = 30;
-            score = 0;
-            tempoRestante.textContent = tempodisponivel;
-            exibirPalavraAleatoria();
+                const reiniciar = confirm("Deseja jogar novamente?");
+                if (reiniciar) {
+                    palavraescrita.style.display = "none";
+                    entrada.style.display = "none";
+                    iniciarjogo();
+                } else {
+                    alert("O jogo acabou. Obrigado por jogar!");
+            }
         }
+
+        function iniciarjogo() {
+            if (!comecou) {
+                comecou = true;
+                tempodisponivel = 10;
+                score = 0;
+                palavraescrita.style.display = "initial";
+                entrada.style.display = "block";
+                atualizarpontuacao();
+                atualizartempo();
+                exibirPalavraAleatoria();
+                temporestante = setInterval(() => {
+                    tempodisponivel--;
+                    atualizartempo();
+                    if (tempodisponivel === 0) {
+                        clearInterval(temporestante);
+                        fimdejogo();
+                    }
+                }, 1000);
+            }
+            entrada.addEventListener('input', verificarDigitacao);
+        }
+
+
         botao.addEventListener("click", iniciarjogo);
     });     
   

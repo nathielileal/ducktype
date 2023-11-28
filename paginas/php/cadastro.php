@@ -1,7 +1,34 @@
 <?php
-    //require ('conexao.php'); 
-    $email = $senha = $nome ="";
+    require ('./banco-dados/conexao.php'); 
+    require ('./banco-dados/credentials.php');
+  
+    $nome = $email = $senha = '';
+    $erro_nome = $erro_email = $erro_senha = '';
+    $conn = mysqli_connect($servername,$username,$password,$dbname);
 ?>
+<?php
+                    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+        $nome = mysqli_real_escape_string($conn, $_POST["form_cadastro_nome"]);
+        $email = mysqli_real_escape_string($conn, $_POST["form_cadastro_email"]);
+        $senha = mysqli_real_escape_string($conn, $_POST["form_cadastro_senha"]);
+
+        if (empty($erro_nome) && empty($erro_email) && empty($erro_senha)) {
+            $sql = "INSERT INTO usuario (nome, email, senha) VALUES ('$nome', '$email', '$senha')";
+
+            if (mysqli_query($conn, $sql)) {
+                echo "sucesso!";
+                header("Location: login.php");
+                exit();
+            } else {
+                echo "erro" . mysqli_error($conn);
+            }
+        }
+    }
+
+     ?>
+
+                
 
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -66,7 +93,7 @@
                             <span class="help-block"><?php echo $erro_senha ?></span>
                         <?php endIf; ?>
                     </div>
-                    
+
                     <div class="col-md-12 mb-3">
                         <button type="submit" class="acessar btn btn-outline-custom">Acessar</button>
                     </div>
@@ -77,6 +104,5 @@
                 <img class="imagem" src="../imgs/pato-andando.gif" />
             </div>
         </div>
-    
     </body>
 </html>

@@ -45,4 +45,17 @@
     font-family: Times, Times New Roman, serif;
   }
 
+  .sair {
+    position: fixed; 
+    top: 0;
+    right: 0;
+    padding: 10px;
+    display: flex;
+    
+}
+.bbotao {
+  border-color: #40C057;
+  color: green;
+}
+
  

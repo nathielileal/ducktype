@@ -1,11 +1,14 @@
 <?php 
 //require('../credentials.php');
 //  require('../banco_dados.php');
-
-
-//session_start(); // Certifique-se de iniciar a sessão no início da página
-
-// Verificar se o usuário está logado (se a sessão existe)
+session_start();
+if (isset($_SESSION['usuario'])) {
+    $usuario_logado = $_SESSION['usuario'];
+    echo "alo, $usuario_logado!";
+} else {
+    header("Location: login.php");
+    exit();
+}
 
 ?>
 
@@ -23,16 +26,16 @@
 </head>
 <body>
     <div class="d-flex align-items-center" style="padding: 20px; padding-left: 80px;" id="top">
-        <button class="botao_inicial" type="button" onclick="window.location.href='pagina_inicial.php'">
+        <button class="botao_inicial" type="button" onclick="window.location.href='home.php'">
             <img src="../imgs/duck.png" style="width: 50px; height: 50px; margin-right: 10px" alt="Home"/>
         </button> 
         <h1 class="display-6 w-100">
             <span class="nome green">duck</span><span class="nome orange">type</span>
-            <button class="botao_inicial" type="button" onclick="window.location.href='perfil.html'">
-                <img class="perfil" src="../imgs/profile.png" alt="Perfil"/>
-            </button> 
         </h1>
-      </div> 
+        <div class="sair">
+            <button type="button"  class="bbotao" onclick="window.location.href='pagina_inicial.php'">Sair</button>
+        </div>
+    </div> 
      
     <div id="base">
       <div id="perfil">
@@ -51,7 +54,6 @@ if (isset($_SESSION['idusuario'])) {
 }
 ?>
 
-     ?>
      </div>
      </div>  
 </body>

@@ -1,3 +1,14 @@
+<?php 
+session_start();
+if (isset($_SESSION['usuario'])) {
+    $usuario_logado = $_SESSION['usuario'];
+    echo "alo, $usuario_logado!";
+} else {
+    header("Location: login.php");
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -14,7 +25,7 @@
     <body>
 
         <div class="container-titulo d-flex align-items-center" >
-            <button class="botao_inicial" type="button" onclick="window.location.href='pagina_inicial.php'">
+            <button class="botao_inicial" type="button" onclick="window.location.href='home.php'">
                 <img class="titulo-icon" src="../imgs/duck.png" />
             </button>
             <h1 class="display-6 w-100">

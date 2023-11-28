@@ -1,8 +1,11 @@
 #top {
   text-align: left;
   padding-left: 20px;
+  display: inline;
 }
-
+#logo{
+  display: inline-block;
+}
 .perfil {
   width: 20px; 
   height: 30px; 
@@ -34,6 +37,7 @@ body {
   flex-direction: row;
   text-align: center;
   justify-content: center;
+  margin-left: -3%;
 }
 
 #divpalavra {
@@ -71,38 +75,38 @@ justify-content: center;
 }
 
 #principal {
-  background-color: #b8fc9d;
+  background-color: #e0fdd4;
   border-radius: 5px;
   border: solid #1a0049 0.5px;
   width: 650px;
   height: 500px;
-  text-align: center;
+  text-align: left;
   position: relative;
   justify-content: center;
+  margin-left:-15% ;
 }
 
 #pontuacao {
-  color: #ffffff;
-  background-color: #ffa12b;
+  color: green;
+  background-color: #fdf9ef;
   font-size: 20px;
   font-family: Arial, Helvetica, sans-serif;
-  font-weight: bold;
   border-radius: 5px;
   padding-left: 5px;
   padding: 10PX;
   margin-bottom: 10px;
-  
+  font-family:Arial, Helvetica, sans-serif;
   text-align: left;
   border: 1px solid #1a0049;
   width: 200px;
 }
 
 #tempo {
-  color: #ffffff;
-  background-color: #ffa12b;
+  font-family:Arial, Helvetica, sans-serif;
+  color: green;
+  background-color: #fdf9ef;
   font-size: 20px;
   font-family: Arial, Helvetica, sans-serif;
-  font-weight: bold;
   border-radius: 5px;
   padding-left: 5px;
   padding: 10PX;
@@ -115,8 +119,8 @@ justify-content: center;
 
 #alvopato {
   width: 130px;
-  
-  margin-bottom: 10px;
+  margin-top: 15%;
+  margin-bottom: 15%;
 }
 
 #inputusuario {
@@ -165,5 +169,6 @@ justify-content: center;
   -moz-box-shadow: inset 0 1px 0 #ffe5c4, inset 0 -3px 0 #915100;
   box-shadow: inset 0 1px 0 #ffe5c4, inset 0 -3px 0 #915100;
 }
+
 
 
