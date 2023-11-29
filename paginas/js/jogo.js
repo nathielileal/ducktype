@@ -67,19 +67,37 @@ document.addEventListener('DOMContentLoaded', function() {
             sendInfoPhp(score);
             reiniciarJogo()
         }
+
+        function sendInfoPhp(pontuacao) {
+            function converterParaDataMySQL(data) {
+                const dataObj = new Date(data);
+                const ano = dataObj.getFullYear();
+                const mes = String(dataObj.getMonth() + 1).padStart(2, '0');
+                const dia = String(dataObj.getDate()).padStart(2, '0');
+              
+                const dataMySQL = `${ano}-${mes}-${dia}`;
+                return dataMySQL;
+              }
+
+            const form = document.createElement("form");
+            form.setAttribute("method", "POST");
+            form.setAttribute("action", "../php/jogo.php");
         
-        async function sendInfoPhp(pontuacao) {
-            const dados = new URLSearchParams();
-            dados.append('pontuacao', pontuacao);
+            const pontuacaoInput = document.createElement("input");
+            pontuacaoInput.setAttribute("type", "hidden");
+            pontuacaoInput.setAttribute("name", "pontuacao");
+            pontuacaoInput.setAttribute("value", pontuacao);
         
-            try {
-                const response = await fetch('jogo.php', {
-                    method: 'POST',
-                    body: dados,
-                });
-            } catch (error) {
-                console.error('Erro ao enviar pontuação:', error);
-            }
+            const dataInput = document.createElement("input");
+            dataInput.setAttribute("type", "hidden");
+            dataInput.setAttribute("name", "data");
+            dataInput.setAttribute("value", converterParaDataMySQL(new Date()));
+        
+            form.appendChild(pontuacaoInput);
+            form.appendChild(dataInput);
+            document.body.appendChild(form);
+        
+            form.submit();
         }
 
 

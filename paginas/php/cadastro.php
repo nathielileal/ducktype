@@ -63,7 +63,7 @@
                     
                     <div class="col-md-12 mb-3 <?php if(!empty($erro_nome)){echo "has-error";}?>">
                         <label for="nome" class="form_titulo col-form-label">Nome de usuário:</label>
-                        <input required type="text" class="input form-control" id="nome" name="form_cadastro_nome" placeholder="Nome de usuário" value="<?php echo $nome ?>">
+                        <input autocomplete="off" required type="text" class="input form-control" id="nome" name="form_cadastro_nome" placeholder="Nome de usuário" value="<?php echo $nome ?>">
                         <div id="erro_nome">
 
                         </div>
@@ -74,7 +74,7 @@
                     
                     <div class="col-md-12 mb-3 <?php if(!empty($erro_email)){echo "has-error";}?>">
                         <label for="email" class="form_titulo col-form-label">E-mail:</label>
-                        <input required type="text" id="email" class="input form-control" name="form_cadastro_email" placeholder="name@example.com" value="<?php echo $email?>"> 
+                        <input autocomplete="off" required type="text" id="email" class="input form-control" name="form_cadastro_email" placeholder="name@example.com" value="<?php echo $email?>"> 
                         <div id="erro_email">
 
                         </div>
@@ -85,7 +85,7 @@
                     
                     <div class="col-md-12 mb-3 <?php if(!empty($erro_senha)){echo "has-error";}?>">
                         <label for="senha" class="form_titulo col-form-label">Senha:</label>
-                        <input required type="text" id="senha" name="form_cadastro_senha" class="form-control" placeholder="Senha" value="<?php echo $senha ?>"> 
+                        <input autocomplete="off"required type="text" id="senha" name="form_cadastro_senha" class="form-control" placeholder="Senha" value="<?php echo $senha ?>"> 
                         <div id="erro_senha">
 
                         </div>

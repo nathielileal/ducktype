@@ -22,7 +22,7 @@
                 <p id="descricao">o jogo de digitação do patinho!</p>
                 </div>
                 <div class="logincadastro">
-                    <button type="button" class="btn btn-outline-custom" onclick="window.location.href='login.php'">Login</button>
+                    <button type="button" class="btn btn-outline-custom" onclick="window.location.href='login.php'" >Login</button>
                     <button type="button" class="btn btn-outline-custom" onclick="window.location.href='cadastro.php'">Criar conta</button>
                 </div>
             </div>

@@ -31,14 +31,14 @@ body {
 
 
 #geral {
-    background-color: #fffbf4;
+   background-color: #ffffff;
     border-radius: 5px;
-    border: solid #1a0049 0.5px;
+    border: solid orange 0.5px;
     display: inline-block;
     vertical-align: top; 
     font-size: xx-large; 
     width: 40%;
-    height: 500px;
+    height: fit-content;
     margin-right: 10px; 
     box-sizing: border-box; 
     font-family:Arial, Helvetica, sans-serif;
@@ -48,14 +48,14 @@ body {
 
 #semanal {
   padding-top: 1%;
-    background-color: #fffbf4;
+    background-color: #ffffff;
     border-radius: 5px;
-    border: solid #1a0049 0.5px;
+    border: solid orange 0.5px;
     display: inline-block;
     vertical-align: top; 
     font-size: 10px; 
     width: 40%;
-    height: 500px;
+    height: fit-content;
     margin-right: 10px; 
     box-sizing: border-box; 
     font-family:Arial, Helvetica, sans-serif;
@@ -69,6 +69,24 @@ h1 {
 #base {
   margin-left: -42 px;
 
+}
+
+table {
+  border: 1px solid rgb(212, 210, 210);
+  margin-left: 3%;
+  margin-right: 4%;
+  width: 94%;
+  margin-bottom: 2%;
+  font-family:Arial, Helvetica, sans-serif;
+  overflow: hidden;
+  margin-top: 2%;
+  border-radius: 5px;
+}
+
+th, td{
+  border: 1px solid rgb(212, 210, 210);
+  padding: 1%;
+  background-color:rgb(243, 255, 243);
 }
 
 

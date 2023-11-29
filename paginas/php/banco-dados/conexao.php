@@ -1,4 +1,5 @@
 <? /*php 
+<?php 
     require('credentials.php');
     require('../php/validacao_form.php');
 
@@ -43,5 +44,5 @@
         die('problemas ao verificar cadastro' . mysqli_error($conn));
     }
 
-  mysqli_close($conn);  */
-?>
+  mysqli_close($conn);  
+?>*/

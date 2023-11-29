@@ -1,16 +1,49 @@
-<?php 
+<?php
+require('./banco-dados/credentials.php');
 session_start();
+$usuario_logado = $_SESSION['usuario'];
+echo "alo, $usuario_logado!";
+$nome = $email = $senha = $pontuacao = $historico = "";
+
+$nome = $usuario_logado;
+echo $nome;
 if (isset($_SESSION['usuario'])) {
-    $usuario_logado = $_SESSION['usuario'];
-    echo "alo, $usuario_logado!";
-} else {
-    header("Location: login.php");
-    exit();
+    $conn = mysqli_connect($servername, $username, $password, $dbname);
+    if (!$conn) {
+        die("Error connecting to the database: " . mysqli_connect_error());
+    }
+    $sql = "SELECT idusuario, nome,  email, senha, pontuacaousuario FROM usuario WHERE usuario.nome='$usuario_logado'";
+    $resultado = mysqli_query($conn, $sql);
+
+    if ($resultado && mysqli_num_rows($resultado) > 0) {
+        $row = mysqli_fetch_assoc($resultado);
+        $idusuario = $row['idusuario'];
+        $row['nome'] = $_SESSION['usuario'];
+        $nome = $row['nome'];
+        $pontuacaousuario = $row['pontuacaousuario'];
+
+        if ($usuario_logado !== $nome) {
+            header("Location: login.php");
+            exit();
+        }
+    }
+
+    $sqlclassificacaogeral = "select idusuario, nome, pontuacaousuario from usuario order by pontuacaousuario desc;";
+$result = mysqli_query($conn, $sqlclassificacaogeral);
+
+$sqlclassificacaogeral = mysqli_query($conn, $sqlclassificacaogeral);
+    $row = mysqli_fetch_assoc($sqlclassificacaogeral);
+
+    $sqlclassificacaosemanal = 
+    "SELECT distinct idusuario, nome, pontuacaousuario, week(data) FROM usuario, partida
+    WHERE WEEK(partida.data) = WEEK(NOW())
+    ORDER BY pontuacaousuario DESC;";
+    $resultsemanal = mysqli_query($conn, $sqlclassificacaosemanal);
+    $sqlclassificacaosemanal = mysqli_query($conn, $sqlclassificacaosemanal);
+    $rowsemanal = mysqli_fetch_assoc($sqlclassificacaosemanal);
+    //$data = $rowsemanal['data'];
+    mysqli_close($conn);
 }
-
-//require('credentials.php');
-//require('banco_dados.php');
-
 ?>
 
 <!DOCTYPE html>
@@ -35,10 +68,59 @@ if (isset($_SESSION['usuario'])) {
       <div id="base">
 <div id="geral">
     <h1>CLASSIFICAÇÃO GERAL</h1>
+    <?php 
+    if ($result && mysqli_num_rows($result) > 0) {
+        echo "<table class='custom-table'>";
+        echo "<tr>
+            <th>Id </th>
+            <th>Nome do usuário</th>
+                <th>Pontuação</th>
+              </tr>";
+
+        while ($row = mysqli_fetch_assoc($result)) {
+            echo "<tr>";
+            echo "<td>" . $row['idusuario'] . "</td>";
+            echo "<td>" . $row['nome'] . "</td>";
+            echo "<td>" . $row['pontuacaousuario'] . "</td>";
+            echo "</tr>";
+        }
+
+        echo "</table>";
+    } else {
+        echo "<p class='phps'>Nenhum resultado encontrado.</p>";
+    }
+    ?>
 </div>
+
+
+
 <div id="semanal">
 <h1>CLASSIFICAÇÃO SEMANAL</h1>
+<?php 
+    if ($resultsemanal && mysqli_num_rows($resultsemanal) > 0) {
+        echo "<table class='custom-table'>";
+        echo "<tr>
+            <th>Id </th>
+            <th>Nome do usuário</th>
+                <th>Pontuação</th>
+                <th>Semana</th>
 
+              </tr>";
+
+        while ($rowsemanal = mysqli_fetch_assoc($resultsemanal)) {
+            echo "<tr>";
+            echo "<td>" . $rowsemanal['idusuario'] . "</td>";
+            echo "<td>" . $rowsemanal['nome'] . "</td>";
+            echo "<td>" . $rowsemanal['pontuacaousuario'] . "</td>";
+            echo "<td>" . $rowsemanal['week(data)'] . "</td>";
+
+            echo "</tr>";
+        }
+        echo "</table>";
+    } else {
+        echo "<p class='phps'>Nenhum resultado encontrado.</p>";
+    }
+    ?>
 </div>
         </div>
 </body>

@@ -64,7 +64,7 @@
                     <div class="col-md-12 mb-3 <?php if(!empty($erro_senha)){echo "has-error";}?>">
                         <label for="form-login-senha" class="form_titulo col-form-label">Senha:</label>
                         <br>
-                        <input required type="text" name="form-login-senha" class="input form-control" id="senha" placeholder="Senha" value="<?php echo $senha ?>">
+                        <input autocomplete="off" required type="text" name="form-login-senha" class="input form-control" id="senha" placeholder="Senha" value="<?php echo $senha ?>">
                         <div id="erro_login_senha"></div>
                         <?php if (!empty($erro_senha)): ?>
                         <span class="help-block"><?php echo $erro_senha ?></span>
