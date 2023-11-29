@@ -1,7 +1,6 @@
 <?php session_start();
 if (isset($_SESSION['usuario'])) {
     $usuario_logado = $_SESSION['usuario'];
-    echo "alo, $usuario_logado!";
 } else {
     header("Location: login.php");
     exit();

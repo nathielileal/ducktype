@@ -13,6 +13,23 @@
         $email = mysqli_real_escape_string($conn, $_POST["form_cadastro_email"]);
         $senha = mysqli_real_escape_string($conn, $_POST["form_cadastro_senha"]);
 
+    $sql_verifica_nome = "SELECT * FROM usuario WHERE nome = '$nome'";
+    $resultado_nome = mysqli_query($conn, $sql_verifica_nome);
+
+
+    $sql_verifica_email = "SELECT * FROM usuario WHERE email = '$email'";
+    $resultado_email = mysqli_query($conn, $sql_verifica_email);
+
+    if (mysqli_num_rows($resultado_nome) > 0) {
+        $erro_nome = "Nome de usuário já existe!";
+    }
+
+    if (mysqli_num_rows($resultado_email) > 0) {
+        $erro_email = "E-mail já está em uso!";
+    }
+
+
+
         if (empty($erro_nome) && empty($erro_email) && empty($erro_senha)) {
             $sql = "INSERT INTO usuario (nome, email, senha) VALUES ('$nome', '$email', '$senha')";
 
@@ -85,7 +102,7 @@
                     
                     <div class="col-md-12 mb-3 <?php if(!empty($erro_senha)){echo "has-error";}?>">
                         <label for="senha" class="form_titulo col-form-label">Senha:</label>
-                        <input autocomplete="off"required type="text" id="senha" name="form_cadastro_senha" class="form-control" placeholder="Senha" value="<?php echo $senha ?>"> 
+                        <input type="password" autocomplete="off"required type="text" id="senha" name="form_cadastro_senha" class="form-control" placeholder="Senha" value="<?php echo $senha ?>"> 
                         <div id="erro_senha">
 
                         </div>

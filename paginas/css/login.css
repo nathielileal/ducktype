@@ -1,17 +1,17 @@
 .container-titulo {
-  padding: 2%; 
+  padding: 2%;
   padding-left: 9%;
 }
 
 .titulo-icon {
-  width: 50px; 
-  height: 50px; 
+  width: 50px;
+  height: 50px;
   margin-right: 10px
 }
 
 .botao_inicial {
   background-color: white;
-  border: none; 
+  border: none;
 }
 
 .nome {
@@ -36,38 +36,38 @@
   .container-cadastro {
     background-color: #fdf9ef;
     width: 50%;
-      height: 50%;
-      margin-left: 10%;
-      border-width: 1px; 
-      border-style: solid; 
-      border-color: #1a0049;
+    height: 50%;
+    margin-left: 10%;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #1a0049;
   }
-  
+
   .imagem {
-      display: block;
-      padding-top: 20px;
-      margin-left: 50px;
-      width: 50%;
-      height: 50%;
+    display: block;
+    padding-top: 20px;
+    margin-left: 50px;
+    width: 50%;
+    height: 50%;
   }
 }
 
 @media screen and (max-width: 500px) {
   .container-cadastro {
     background-color: #b8fc9d;
-          width: 80%;
-      height: 80%;
-      margin-left: 13%;
-      border-color: solid #1a0049 0.5px;
+    width: 80%;
+    height: 80%;
+    margin-left: 13%;
+    border-color: solid #1a0049 0.5px;
   }
 
   .imagem {
-      display: none;
+    display: none;
   }
 }
 
 .dica {
-  font-family:Arial, Helvetica, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   color: green;
   font-size: x-large;
   text-align: center;
@@ -91,11 +91,11 @@
 }
 
 .form_titulo {
-  font-family:Arial, Helvetica, sans-serif;
-  color: green; 
+  font-family: Arial, Helvetica, sans-serif;
+  color: green;
 }
 
 #nomeusu {
-  font-family:Arial, Helvetica, sans-serif;
-  color: green; 
+  font-family: Arial, Helvetica, sans-serif;
+  color: green;
 }

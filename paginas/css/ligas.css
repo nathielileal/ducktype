@@ -1,17 +1,17 @@
 .container-titulo {
-    padding: 2%; 
+    padding: 2%;
     padding-left: 9%;
 }
 
 .titulo-icon {
-    width: 50px; 
-    height: 50px; 
+    width: 50px;
+    height: 50px;
     margin-right: 10px
 }
 
 .botao_inicial {
     background-color: white;
-    border: none; 
+    border: none;
 }
 
 .nome {
@@ -37,8 +37,8 @@
     width: 40%;
     height: 40%;
     margin-left: 13%;
-    border-width: 1px; 
-    border-style: solid; 
+    border-width: 1px;
+    border-style: solid;
     border-color: #1a0049;
 }
 
@@ -51,8 +51,8 @@
     display: flex;
     align-items: center;
     margin: 1.1%;
-    border-width: 1px; 
-    border-style: solid; 
+    border-width: 1px;
+    border-style: solid;
     border-color: #1a0049;
 }
 
@@ -95,8 +95,8 @@
     width: 30%;
     height: 30%;
     margin-left: 5%;
-    border-width: 1px; 
-    border-style: solid; 
+    border-width: 1px;
+    border-style: solid;
     border-color: #1a0049;
 }
 
@@ -109,8 +109,8 @@
 }
 
 .linha {
-    border-top-width: 1px; 
-    border-style: solid; 
+    border-top-width: 1px;
+    border-style: solid;
     border-color: black;
     width: 100%;
 }

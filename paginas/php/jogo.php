@@ -2,7 +2,7 @@
 session_start();
 require('./banco-dados/credentials.php');
 $usuario_logado = $_SESSION['usuario'];
-echo "alo $usuario_logado!";
+
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_SESSION['usuario'])) {
     $conn = mysqli_connect($servername, $username, $password, $dbname);
@@ -11,7 +11,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_SESSION['usuario'])) {
     }
         $pontuacao = $_POST["pontuacao"];
         $nomeusuario = $_SESSION['usuario'];
-        $sql = "SELECT idusuario, email, senha, pontuacaousuario FROM usuario WHERE nome='$nomeusuario'";
+        $email = $_SESSION['usuario'];
+        $sql = "SELECT idusuario, email, senha, pontuacaousuario FROM usuario WHERE nome='$nomeusuario' or email='$email'";
         $resultado = mysqli_query($conn, $sql);
 
     if ($resultado) {
@@ -35,22 +36,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_SESSION['usuario'])) {
             $sql2 = "SET SQL_SAFE_UPDATES = 0;";
             if (mysqli_query($conn, $sql2)) {
                 $sql3 = "UPDATE usuario AS u
-                    INNER JOIN (
-                    SELECT h.idusuario, SUM(p.pontuacao) AS soma_pontuacao
+                SET u.pontuacaousuario = (
+                    SELECT SUM(p.pontuacao) 
                     FROM historico AS h
                     INNER JOIN partida AS p ON h.idpartida = p.idpartida
-                    GROUP BY h.idusuario
-                    ) AS subquery ON u.idusuario = subquery.idusuario
-                    SET u.pontuacaousuario = subquery.soma_pontuacao;";
+                    WHERE h.idusuario = '$idusuario'
+                )
+                WHERE u.idusuario = '$idusuario'";
+if (mysqli_query($conn, $sql3)) {
+    //echo "Pontuação do usuário atualizada com sucesso!";
+} else {
+    //echo "Erro ao atualizar a pontuação do usuário: " . mysqli_error($conn);
+}
+
             }
         }
     }
 
-    if (mysqli_query($conn, $sql3)) {
-        echo "sussexo";
-    } else {
-        echo "problema: " . mysqli_error($conn);
-    }
+   
 
     mysqli_close($conn);
 }

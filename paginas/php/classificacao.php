@@ -2,11 +2,9 @@
 require('./banco-dados/credentials.php');
 session_start();
 $usuario_logado = $_SESSION['usuario'];
-echo "alo, $usuario_logado!";
 $nome = $email = $senha = $pontuacao = $historico = "";
 
 $nome = $usuario_logado;
-echo $nome;
 if (isset($_SESSION['usuario'])) {
     $conn = mysqli_connect($servername, $username, $password, $dbname);
     if (!$conn) {
@@ -28,7 +26,7 @@ if (isset($_SESSION['usuario'])) {
         }
     }
 
-    $sqlclassificacaogeral = "select idusuario, nome, pontuacaousuario from usuario order by pontuacaousuario desc;";
+    $sqlclassificacaogeral = "select idusuario, nome, pontuacaousuario from usuario where pontuacaousuario >0 order by pontuacaousuario  desc;";
 $result = mysqli_query($conn, $sqlclassificacaogeral);
 
 $sqlclassificacaogeral = mysqli_query($conn, $sqlclassificacaogeral);
@@ -36,7 +34,7 @@ $sqlclassificacaogeral = mysqli_query($conn, $sqlclassificacaogeral);
 
     $sqlclassificacaosemanal = 
     "SELECT distinct idusuario, nome, pontuacaousuario, week(data) FROM usuario, partida
-    WHERE WEEK(partida.data) = WEEK(NOW())
+    WHERE WEEK(partida.data) = WEEK(NOW()) and pontuacaousuario >0
     ORDER BY pontuacaousuario DESC;";
     $resultsemanal = mysqli_query($conn, $sqlclassificacaosemanal);
     $sqlclassificacaosemanal = mysqli_query($conn, $sqlclassificacaosemanal);
@@ -105,7 +103,7 @@ $sqlclassificacaogeral = mysqli_query($conn, $sqlclassificacaogeral);
                 <th>Pontuação</th>
                 <th>Semana</th>
 
-              </tr>";
+              </tr>"; 
 
         while ($rowsemanal = mysqli_fetch_assoc($resultsemanal)) {
             echo "<tr>";

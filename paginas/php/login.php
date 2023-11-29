@@ -2,15 +2,16 @@
 <?php
     require('banco-dados/credentials.php'); 
     session_start();
-    $usuario = $senha = "";
-    $erro_usuario = $erro_senha = "";
+    $usuario = $senha = $email = "";
+    $erro_usuario = $erro_senha = $erro_email ="";
     $conn = mysqli_connect($servername,$username,$password,$dbname);
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $usuario = $_POST["form-login-usuario"];
+        $email = $_POST["form-login-usuario"];      
         $senha = $_POST["form-login-senha"];
 
-        $query = "SELECT * FROM usuario WHERE nome = '$usuario' AND senha = '$senha'";
+        $query = "SELECT * FROM usuario WHERE nome = '$usuario' OR email = '$email' AND senha = '$senha'";
         $resultado = mysqli_query($conn, $query);
 
         if (mysqli_num_rows($resultado) > 0) {
@@ -52,19 +53,20 @@
                     <hr class="linha">
                     <span id="msg-erro-cadastro"></span>
                     
-                    <div class="col-md-12 mb-3 <?php if(!empty($erro_usuario)){echo "has-error";}?>">
+                    <div class="col-md-12 mb-3 <?php if(!empty($erro_usuario) && !empty($erro_usuario)){echo "has-error";}?>">
                         <label for="form-login-usuario" class="form-titulo col-form-label" id="nomeusu">Nome de usuário ou e-mail:</label>
-                        <input required type="text" name="form-login-usuario" class="input form-control" id="email" placeholder="Nome de usuário ou e-mail" value="<?php echo $usuario ?>">
+                        <input required type="text" name="form-login-usuario" class="input form-control" id="email" placeholder="Nome de usuário ou e-mail"  value="<?php echo isset($usuario) ? $usuario : $email; ?>">
                         <div id="erro_usuario"></div>
-                        <?php if (!empty($erro_usuario)): ?>
-                        <span class="help-block"><?php echo $erro_usuario ?></span>
+                        <?php if (!empty($erro_usuario && !empty($erro_usuario))): ?>
+                        <span class="help-block"><?php echo isset($usuario) ? $erro_usuario : $erro_email; ?></span>
                         <?php endIf; ?>
                     </div>
+                    
                             
                     <div class="col-md-12 mb-3 <?php if(!empty($erro_senha)){echo "has-error";}?>">
                         <label for="form-login-senha" class="form_titulo col-form-label">Senha:</label>
                         <br>
-                        <input autocomplete="off" required type="text" name="form-login-senha" class="input form-control" id="senha" placeholder="Senha" value="<?php echo $senha ?>">
+                        <input type="password" autocomplete="off" required type="text" name="form-login-senha" class="input form-control" id="senha" placeholder="Senha" value="<?php echo $senha ?>">
                         <div id="erro_login_senha"></div>
                         <?php if (!empty($erro_senha)): ?>
                         <span class="help-block"><?php echo $erro_senha ?></span>
