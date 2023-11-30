@@ -30,6 +30,7 @@
     $sql = "create table if not exists liga (
         idliga int auto_increment primary key,
         nomeliga varchar(50) not null,
+        quantidademaxjogadores int,
         quantidadejogadores int,
         palavrapasse varchar(50) not null
     );";
@@ -66,6 +67,296 @@
         foreign key (idusuario) references usuario(idusuario),
         foreign key (idliga) references liga(idliga)
     );"; 
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    liga(nomeliga, quantidademaxjogadores, quantidadejogadores, palavrapasse) 
+    VALUES 
+    ('agentes patológicos', 4, 0, 'crime');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    liga(nomeliga, quantidademaxjogadores, quantidadejogadores, palavrapasse) 
+    VALUES
+    ('psicopatos', 8, 0, 'assassipato');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    liga(nomeliga, quantidademaxjogadores, quantidadejogadores, palavrapasse) 
+    VALUES
+    ('relampato macqueen', 3, 0, 'kachow');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    liga(nomeliga, quantidademaxjogadores, quantidadejogadores, palavrapasse) 
+    VALUES
+    ('digipatos', 5, 0, 'type');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    liga(nomeliga, quantidademaxjogadores, quantidadejogadores, palavrapasse) 
+    VALUES
+    ('quack', 6, 0, 'quack');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    usuario (nome, email, senha, pontuacao)
+    VALUES 
+    ('tererere', 'tfrank@gmail.com', 'gatinha', 44);";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    usuario (nome, email, senha, pontuacao)
+    VALUES 
+    ('nathileal', 'nathi@gmail.com', 'camaleal', 39);";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    usuario (nome, email, senha, pontuacao, idliga)
+    VALUES 
+    ('duda kloss', 'ekloss@gmail.com', 'lindona', 31);";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    usuario (nome, email, senha, pontuacao, idliga)
+    VALUES 
+    ('viol', 'projetoderockeiro@gmail.com', 'gay', 19);";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    usuario (nome, email, senha, pontuacao, idliga)
+    VALUES 
+    ('andre', 'emodepressivo@gmail.com', 'pareiem2010', 12);";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    usuario (nome, email, senha, pontuacao, idliga)
+    VALUES 
+    ('pedro', 'jesusfalsificado@gmail.com', 'besourosprateados', 13);";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    usuario (nome, email, senha, pontuacao, idliga)
+    VALUES 
+    ('doni', 'donissauro@gmail.com', 'emextincao', 25);";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    usuario (nome, email, senha, pontuacao, idliga)
+    VALUES 
+    ('tads', 'tadsporamor@gmail.com,' 'amowebI', 12);";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    usuario (nome, email, senha, pontuacao, idliga)
+    VALUES 
+    ('donald', 'opato@gmail.com', 'quack', 47);";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO 
+    usuario (nome, email, senha, pontuacao, idliga)
+    VALUES 
+    ('margarida', 'patinha@gmail.com', 'quack', 54);";
+
+    mysqli_query($conn, $sql);
+
+    //tererere 44
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (12, '2023-11-02');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (8, '2023-11-02');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (15, '2023-11-03');";
+
+    mysqli_query($conn, $sql);
+
+    //nathileal 39
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (4, '2023-11-05');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (6, '2023-11-05');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (7, '2023-11-05');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (12, '2023-11-06');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (10, '2023-11-06');";
+
+    mysqli_query($conn, $sql);
+
+    //duda 31
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (10,'2023-11-07');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (10, '2023-11-09');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (11, '2023-11-25');";
+
+    mysqli_query($conn, $sql);
+
+    //viol 9
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (4, '2023-11-27');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (5, '2023-11-27');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (10, '2023-11-28');";
+
+    mysqli_query($conn, $sql);
+
+    //andre 12
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (12, '2023-11-30');";
+
+    mysqli_query($conn, $sql);
+
+    //pedro 13
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (13, '2023-11-30');";
+
+    mysqli_query($conn, $sql);
+
+    //doni 25
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (12, '2023-11-17');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (13, '2023-11-17');";
+
+    mysqli_query($conn, $sql);
+
+    //tads 12
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (12, '2023-11-29');";
+
+    mysqli_query($conn, $sql);
+
+    //donald 47
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (15, '2023-11-15');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (16, '2023-11-16');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (16, '2023-11-16');";
+
+    mysqli_query($conn, $sql);
+
+    //margarida 54
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (17, '2023-11-17');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (18, '2023-11-18');";
+
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO
+    partida (pontuacao, data)
+    VALUES
+    (19, '2023-11-19');";
 
     mysqli_query($conn, $sql);
 

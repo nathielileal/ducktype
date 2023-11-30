@@ -19,7 +19,7 @@
             header("Location: home.php");
             exit();
         } else {
-            echo "Credenciais inválidas";
+            echo "<script>console.log('Credenciais inválidas');</script>";
         }
     }
 ?>
@@ -58,7 +58,7 @@
                         <input required type="text" name="form-login-usuario" class="input form-control" id="email" placeholder="Nome de usuário ou e-mail"  value="<?php echo isset($usuario) ? $usuario : $email; ?>">
                         <div id="erro_usuario"></div>
                         <?php if (!empty($erro_usuario && !empty($erro_usuario))): ?>
-                        <span class="help-block"><?php echo isset($usuario) ? $erro_usuario : $erro_email; ?></span>
+                            <span class="help-block"><?php echo isset($usuario) ? $erro_usuario : $erro_email; ?></span>
                         <?php endIf; ?>
                     </div>
                     
@@ -69,7 +69,7 @@
                         <input type="password" autocomplete="off" required type="text" name="form-login-senha" class="input form-control" id="senha" placeholder="Senha" value="<?php echo $senha ?>">
                         <div id="erro_login_senha"></div>
                         <?php if (!empty($erro_senha)): ?>
-                        <span class="help-block"><?php echo $erro_senha ?></span>
+                            <span class="help-block"><?php echo $erro_senha ?></span>
                         <?php endIf; ?>
                     </div>
                     

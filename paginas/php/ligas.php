@@ -19,46 +19,48 @@
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $nomeliga = mysqli_real_escape_string($conn, $_POST["form-nome-liga"]);
-        $qtdejogadores = mysqli_real_escape_string($conn, $_POST["form-qtde-jogadores"]);
+        $qtdemaxjogadores = mysqli_real_escape_string($conn, $_POST["form-qtde-max-jogadores"]);
         $palavrapasse = mysqli_real_escape_string($conn, $_POST["form-palavra-chave"]); 
         
-        $sql = "INSERT INTO liga (nomeliga, quantidadejogadores, palavrapasse) VALUES ('$nomeliga', '$qtdejogadores','$palavrapasse')";
+        $sql = "INSERT INTO liga (nomeliga, quantidademaxjogadores, quantidadejogadores, palavrapasse) VALUES ('$nomeliga', '$qtdemaxjogadores', 0, '$palavrapasse')";
         
         if(!mysqli_query($conn, $sql)) {
             die('problemas ao adicionar liga' . mysqli_error($conn));
         } 
 
-        $sql = "SELECT idliga, quantidadejogadores, palavrapasse FROM liga WHERE nomeliga = '$nomeliga'";
-        $entrar = mysqli_query($conn, $sql);
+        if(isset($_POST["entrar"])) {
+            $sql = "SELECT idliga, quantidademaxjogadores, quantidadejogadores, palavrapasse FROM liga WHERE nomeliga = '$nomeliga'";
+            $entrar = mysqli_query($conn, $sql);
 
-        if (!$entrar) {
-           die('Problemas ao buscar a liga' . mysqli_error($conn));
-        }
-
-        if (mysqli_num_rows($entrar) > 0) {
-            while($liga = mysqli_fetch_assoc($entrar)) {
-                if ($palavrapasse == $liga['palavrapasse']) {
-                    if ($liga['quantidadejogadores'] > 0) {
-                        $novaquantidade = $liga['quantidadejogadores'] - 1;
-                        $id_liga = $liga['idliga'];
-                        $sql_update = "UPDATE liga SET quantidadejogadores = $novaquantidade WHERE idliga = $idliga";
-                        mysqli_query($conn, $sql_update);
-    
-                        header("Location: jogo.php?idliga=$idliga");
-                        exit();
-                    } else {
-                        $mensagem_erro = "Liga cheia. Escolha outra liga.";
-                    }
-                } else {
-                    $mensagem_erro = "Senha incorreta. Verifique os dados e tente novamente.";
-                }
+            if (!$entrar) {
+                die('Problema ao acessar liga' . mysqli_error($conn));
             }
-        } else {
-            $mensagem_erro = "Liga não encontrada. Verifique os dados e tente novamente.";
+
+            if (mysqli_num_rows($entrar) > 0) {
+                while ($liga = mysqli_fetch_assoc($entrar)) {
+                    if ($palavrapasse == $liga['palavrapasse']) {
+                        if ($liga['quantidadejogadores'] < $liga['quantidademaxjogadores']) {
+                            $novaquantidade = $liga['quantidadejogadores'] + 1;
+                            $id_liga = $liga['idliga'];
+                            $sql_update = "UPDATE liga SET quantidadejogadores = $novaquantidade WHERE idliga = $idliga";
+                            mysqli_query($conn, $sql_update);
+        
+                            header("Location: jogo.php?idliga=$idliga");
+                            exit();
+                        } else {
+                            $mensagem_erro = "Liga cheia. Escolha outra liga.";
+                        }
+                    } else {
+                        $mensagem_erro = "Senha incorreta. Verifique os dados e tente novamente.";
+                    }
+                }
+            } else {
+                $mensagem_erro = "Liga não encontrada. Verifique os dados e tente novamente.";
+            }
         }
     }
 
-    $sql = "SELECT nomeliga, quantidadejogadores FROM liga;";
+    $sql = "SELECT nomeliga, quantidademaxjogadores, quantidadejogadores FROM liga;";
     $result = mysqli_query($conn,$sql);
 
     if(!$result){
@@ -104,7 +106,7 @@
                                             <p class="nome-liga"><?php echo $ligas["nomeliga"]?></p>
                                             <div class="qtde-jogadores">
                                                 <p class="jogadores">Jogadores:</p>
-                                                <p class="qtde"><?php echo $ligas["quantidadejogadores"] ?>/<?php echo $ligas["quantidadejogadores"] ?></p>
+                                                <p class="qtde"><?php echo $ligas["quantidadejogadores"] ?>/<?php echo $ligas["quantidademaxjogadores"] ?></p>
                                             </div>
                                         </div>
                                         <div class="d-flex align-items-center">
@@ -122,7 +124,7 @@
                             <?php endif; ?>
                         </div>
                         <?php if (isset($mensagem_erro)): ?>
-                            <p class="erro"><?php echo $mensagem_erro; ?></p>
+                            <span class="help-block"><?php echo $mensagem_erro; ?></span>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -146,8 +148,8 @@
                         </div>
                             
                         <div class="col-md-11 mb-3 <?php if(!empty($erro_email)){echo "has-error";}?>">
-                            <label for="form-qtde-jogadores" class="form-titulo col-form-label">Quantidade de jogadores:</label>
-                            <input required type="number" id="form-qtde-jogadores" class="input form-control" name="form-qtde-jogadores" placeholder="0" value=""> 
+                            <label for="form-qtde-max-jogadores" class="form-titulo col-form-label">Quantidade de jogadores:</label>
+                            <input required type="number" id="form-qtde-max-jogadores" class="input form-control" name="form-qtde-max-jogadores" placeholder="0" value=""> 
                             <div id="erro_email">
 
                             </div>
