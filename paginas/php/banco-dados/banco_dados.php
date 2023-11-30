@@ -10,12 +10,12 @@
   }
 
   // Create database
-  /*$sql = "create database $dbname";
+  $sql = "create database if not exists $dbname";
   if (mysqli_query($conn, $sql)) {
       echo "Database created sucessfully<br>";
   } else {
       echo "Error creating database: " . mysqli_error($conn) . "<br>";
-  } */
+  } 
   
   // Create database
   $sql = "use $dbname";
@@ -26,31 +26,48 @@
   } 
 
 
-  // sql to create table
-  
-   /*$sql = "create table usuario (
-    idiusuario int unsigned auto_increment primary key,
-    nome varchar(50) not null,
-    email varchar(50) not null,
-    senha varchar(250) not null,
-    pontuacao int
-  );"; 
+  // sql to create tables
+    $sql = "create table if not exists liga (
+        idliga int auto_increment primary key,
+        nomeliga varchar(50) not null,
+        quantidadejogadores int,
+        palavrapasse varchar(50) not null
+    );";
 
-    $sql = "create table partida (
-    idpartida int unsigned auto_increment primary key,
-    pontuacao int,
-    data date
+    mysqli_query($conn, $sql);
+
+    $sql = "create table if not exists usuario (
+        idusuario int unsigned auto_increment primary key,
+        nome varchar(50) not null,
+        email varchar(50) not null,
+        senha varchar(250) not null,
+        pontuacaousuario int,
+        idliga int,
+        foreign key (idliga) references liga(idliga)
     );"; 
 
-   $sql = "create table historico (
-        idpartida int unsigned,
-        idhistorico integer unsigned auto_increment primary key,
-        email varchar(50) not null,
-        foreign key (idpartida) references partida(idpartida),
-        foreign key (idusuario) references usuario(idusuario)
-       
-    );"; */
+    mysqli_query($conn, $sql);
 
+    $sql = "create table if not exists partida (
+        idpartida int unsigned auto_increment primary key,
+        pontuacao int,
+        data date
+    );"; 
+
+    mysqli_query($conn, $sql);
+
+    $sql = "create table if not exists historico (
+        idpartida int unsigned,
+        idusuario int unsigned,
+        id_liga int unsigned,
+        jogou boolean DEFAULT 0,
+        idhistorico integer unsigned auto_increment primary key,
+        foreign key (idpartida) references partida(idpartida),
+        foreign key (idusuario) references usuario(idusuario),
+        foreign key (idliga) references liga(idliga)
+    );"; 
+
+    mysqli_query($conn, $sql);
 
   if (mysqli_query($conn, $sql)) {
       echo "Table  created successfully<br>";
