@@ -1,4 +1,4 @@
-<?php
+    <?php
   require('credentials.php');
   // pega o conteúdo do outro arquivo e coloca nesse arquivo, e se algo der errado o require interrompe o script
 
@@ -60,7 +60,7 @@
     $sql = "create table if not exists historico (
         idpartida int unsigned,
         idusuario int unsigned,
-        id_liga int unsigned,
+        idliga int,
         jogou boolean DEFAULT 0,
         idhistorico integer unsigned auto_increment primary key,
         foreign key (idpartida) references partida(idpartida),
