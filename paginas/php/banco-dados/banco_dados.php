@@ -52,7 +52,11 @@
     $sql = "create table if not exists partida (
         idpartida int unsigned auto_increment primary key,
         pontuacao int,
-        data date
+        data date,
+        idliga int,
+        idusuario int unsigned, 
+        foreign key (idliga) references liga(idliga),
+        foreign key (idusuario) references usuario(idusuario)
     );"; 
 
     mysqli_query($conn, $sql);
@@ -106,70 +110,70 @@
     mysqli_query($conn, $sql);
 
     $sql = "INSERT INTO
-    usuario (nome, email, senha, pontuacao)
+    usuario (nome, email, senha, pontuacaousuario)
     VALUES 
     ('tererere', 'tfrank@gmail.com', 'gatinha', 44);";
 
     mysqli_query($conn, $sql);
 
     $sql = "INSERT INTO 
-    usuario (nome, email, senha, pontuacao)
+    usuario (nome, email, senha, pontuacaousuario)
     VALUES 
     ('nathileal', 'nathi@gmail.com', 'camaleal', 39);";
 
     mysqli_query($conn, $sql);
 
     $sql = "INSERT INTO 
-    usuario (nome, email, senha, pontuacao, idliga)
+    usuario (nome, email, senha, pontuacaousuario)
     VALUES 
     ('duda kloss', 'ekloss@gmail.com', 'lindona', 31);";
 
     mysqli_query($conn, $sql);
 
     $sql = "INSERT INTO 
-    usuario (nome, email, senha, pontuacao, idliga)
+    usuario (nome, email, senha, pontuacaousuario)
     VALUES 
     ('viol', 'projetoderockeiro@gmail.com', 'gay', 19);";
 
     mysqli_query($conn, $sql);
 
     $sql = "INSERT INTO 
-    usuario (nome, email, senha, pontuacao, idliga)
+    usuario (nome, email, senha, pontuacaousuario)
     VALUES 
     ('andre', 'emodepressivo@gmail.com', 'pareiem2010', 12);";
 
     mysqli_query($conn, $sql);
 
     $sql = "INSERT INTO 
-    usuario (nome, email, senha, pontuacao, idliga)
+    usuario (nome, email, senha, pontuacaousuario)
     VALUES 
     ('pedro', 'jesusfalsificado@gmail.com', 'besourosprateados', 13);";
 
     mysqli_query($conn, $sql);
 
     $sql = "INSERT INTO 
-    usuario (nome, email, senha, pontuacao, idliga)
+    usuario (nome, email, senha, pontuacaousuario)
     VALUES 
     ('doni', 'donissauro@gmail.com', 'emextincao', 25);";
 
     mysqli_query($conn, $sql);
 
     $sql = "INSERT INTO 
-    usuario (nome, email, senha, pontuacao, idliga)
+    usuario (nome, email, senha, pontuacaousuario)
     VALUES 
-    ('tads', 'tadsporamor@gmail.com,' 'amowebI', 12);";
+    ('tads', 'tadsporamor@gmail.com', 'amowebI', 12);";
 
     mysqli_query($conn, $sql);
 
     $sql = "INSERT INTO 
-    usuario (nome, email, senha, pontuacao, idliga)
+    usuario (nome, email, senha, pontuacaousuario)
     VALUES 
     ('donald', 'opato@gmail.com', 'quack', 47);";
 
     mysqli_query($conn, $sql);
 
     $sql = "INSERT INTO 
-    usuario (nome, email, senha, pontuacao, idliga)
+    usuario (nome, email, senha, pontuacaousuario)
     VALUES 
     ('margarida', 'patinha@gmail.com', 'quack', 54);";
 

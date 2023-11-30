@@ -1,7 +1,5 @@
-<? /*php 
-<?php 
+ <?php /* 
     require('credentials.php');
-    require('../php/validacao_form.php');
 
     $conn = mysqli_connect($servername,$username,$password,$dbname);
 
@@ -44,5 +42,6 @@
         die('problemas ao verificar cadastro' . mysqli_error($conn));
     }
 
-  mysqli_close($conn);  
-?>*/
+  mysqli_close($conn); 
+  */ 
+?>

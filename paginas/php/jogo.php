@@ -3,6 +3,43 @@ session_start();
 require('./banco-dados/credentials.php');
 $usuario_logado = $_SESSION['usuario'];
 
+$conn = mysqli_connect($servername,$username,$password,$dbname);
+
+if(!$conn){
+    die('problemas ao conectar com o banco de dados' . mysqli_connect_error());
+}
+
+$sql = "SELECT l.idliga, l.quantidademaxjogadores, l.quantidadejogadores, l.palavrapasse
+FROM liga l
+JOIN usuario u ON l.idliga = u.idliga
+WHERE u.nome = '$usuario_logado';";
+
+$entrar = mysqli_query($conn, $sql);
+$liga = mysqli_fetch_assoc($entrar);
+
+$idliga = $_GET['idliga'] ?? $liga['idliga'] ?? null;
+
+
+if ($idliga) {
+    $sql_verificar_jogada = "SELECT COUNT(*) as jogadas 
+                        FROM historico 
+                        INNER JOIN usuario ON historico.id_usuario = usuario.id_usuario
+                        INNER JOIN partida ON historico.idpartida = partida.idpartida
+                        WHERE usuario.nome = '$usuario_logado' 
+                            AND partida.id_liga = '$idliga'";
+    $result_verificar_jogada = mysqli_query($conn, $sql_verificar_jogada);
+
+    if (!$result_verificar_jogada) {
+        die('Problemas ao verificar jogadas' . mysqli_error($conn));
+    }
+
+    $jogadas = mysqli_fetch_assoc($result_verificar_jogada);
+
+    if ($jogadas['jogadas'] > 0) {
+        header("Location: ligas.php?idliga=$idliga");
+        exit();
+    }
+}
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_SESSION['usuario'])) {
     $conn = mysqli_connect($servername, $username, $password, $dbname);
@@ -28,6 +65,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_SESSION['usuario'])) {
     }
 
     $data = $_POST['data'];
+    $idliga = mysqli_real_escape_string($conn, $idliga);
     $sql = "INSERT INTO partida (data, pontuacao) VALUES ('$data', '$pontuacao')";
     if (mysqli_query($conn, $sql)) {
         $last_insert_id = mysqli_insert_id($conn);

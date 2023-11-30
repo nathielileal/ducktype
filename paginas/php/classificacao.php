@@ -33,7 +33,7 @@ $sqlclassificacaogeral = mysqli_query($conn, $sqlclassificacaogeral);
     $row = mysqli_fetch_assoc($sqlclassificacaogeral);
 
     $sqlclassificacaosemanal = 
-    "SELECT distinct idusuario, nome, pontuacaousuario, week(data) FROM usuario, partida
+    "SELECT distinct usuario.idusuario, nome, pontuacaousuario, week(data) FROM usuario, partida
     WHERE WEEK(partida.data) = WEEK(NOW()) and pontuacaousuario >0
     ORDER BY pontuacaousuario DESC;";
     $resultsemanal = mysqli_query($conn, $sqlclassificacaosemanal);

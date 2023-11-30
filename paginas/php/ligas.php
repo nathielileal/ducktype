@@ -17,6 +17,8 @@
         die('problemas ao conectar com o banco de dados' . mysqli_connect_error());
     }
 
+    $idliga = $_GET['idliga'] ?? $liga['idliga'] ?? null;
+
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $nomeliga = mysqli_real_escape_string($conn, $_POST["form-nome-liga"]);
         $qtdemaxjogadores = mysqli_real_escape_string($conn, $_POST["form-qtde-max-jogadores"]);
@@ -41,11 +43,15 @@
                     if ($palavrapasse == $liga['palavrapasse']) {
                         if ($liga['quantidadejogadores'] < $liga['quantidademaxjogadores']) {
                             $novaquantidade = $liga['quantidadejogadores'] + 1;
-                            $id_liga = $liga['idliga'];
+                            $idliga = $liga['idliga'];
                             $sql_update = "UPDATE liga SET quantidadejogadores = $novaquantidade WHERE idliga = $idliga";
                             mysqli_query($conn, $sql_update);
+
+                            $sql_update_usuario = "UPDATE usuario SET idliga = $idliga WHERE nome =  $usuario_logado;";
+
+                            mysqli_query($conn, $sql_update);
         
-                            header("Location: jogo.php?idliga=$idliga");
+                            header("Location: jogo.php");
                             exit();
                         } else {
                             $mensagem_erro = "Liga cheia. Escolha outra liga.";
@@ -58,7 +64,7 @@
                 $mensagem_erro = "Liga não encontrada. Verifique os dados e tente novamente.";
             }
         }
-    }
+    } 
 
     $sql = "SELECT nomeliga, quantidademaxjogadores, quantidadejogadores FROM liga;";
     $result = mysqli_query($conn,$sql);
@@ -99,29 +105,31 @@
                     <hr class="linha">
                     <div class="lista">
                         <div id="container-liga">
-                            <?php if(mysqli_num_rows($result) > 0): ?>
-                                <?php while($ligas = mysqli_fetch_assoc($result)): ?>
-                                    <div class="conteudo-liga">
-                                        <div class="informacoes">
-                                            <p class="nome-liga"><?php echo $ligas["nomeliga"]?></p>
-                                            <div class="qtde-jogadores">
-                                                <p class="jogadores">Jogadores:</p>
-                                                <p class="qtde"><?php echo $ligas["quantidadejogadores"] ?>/<?php echo $ligas["quantidademaxjogadores"] ?></p>
+                                <?php if(mysqli_num_rows($result) > 0): ?>
+                                    <?php while($ligas = mysqli_fetch_assoc($result)): ?>
+                                        <div class="conteudo-liga">
+                                            <div class="informacoes">
+                                                <p class="nome-liga"><?php echo $ligas["nomeliga"]?></p>
+                                                <div class="qtde-jogadores">
+                                                    <p class="jogadores">Jogadores:</p>
+                                                    <p class="qtde"><?php echo $ligas["quantidadejogadores"] ?>/<?php echo $ligas["quantidademaxjogadores"] ?></p>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center">
+                                                <form class="col-md-9 mb-2" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="POST">
+                                                    <input required type="text" class="input form-control" id="form-palavra-chave" name="form-palavra-chave" placeholder="Insira a palavra-passe para acesso" value="">
+                                                    <input type="hidden" name="form-nome-liga" value="<?php echo $ligas["nomeliga"] ?>">
+                                                    <input type="hidden" name="form-qtde-max-jogadores" value="<?php echo $ligas["quantidademaxjogadores"] ?>">
+                                                    <div class="col-md-3 mb-2">
+                                                        <button type="submit" class="entrar btn btn-outline-custom" id="entrar" name="entrar">Entrar</button>
+                                                    </div>
+                                                </form>
                                             </div>
                                         </div>
-                                        <div class="d-flex align-items-center">
-                                            <form class="col-md-9 mb-2" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="POST">
-                                                <input required type="text" class="input form-control" id="form-palavra-chave" name="form-palavra-chave" placeholder="Insira a palavra-passe para acesso" value="">
-                                            </form>
-                                            <div class="col-md-3 mb-2">
-                                                <button type="submit" class="entrar btn btn-outline-custom">Entrar</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                <?php endwhile; ?>
-                            <?php else: ?>
-                                <p>nenhuma liga criada :(</p>
-                            <?php endif; ?>
+                                    <?php endwhile; ?>
+                                <?php else: ?>
+                                    <p>nenhuma liga criada :(</p>
+                                <?php endif; ?>
                         </div>
                         <?php if (isset($mensagem_erro)): ?>
                             <span class="help-block"><?php echo $mensagem_erro; ?></span>
@@ -170,7 +178,7 @@
                         </div>
                             
                         <div class="col-md-12 mb-3">
-                            <button type="submit" id="criar" class="criar btn btn-outline-custom">Criar</button>
+                            <button type="submit" id="criar" class="criar btn btn-outline-custom" name="criar">Criar</button>
                         </div>
                     </form>
                 </div>
