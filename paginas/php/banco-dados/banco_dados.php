@@ -87,7 +87,7 @@
     $sql = "INSERT INTO 
     liga(nomeliga, quantidademaxjogadores, quantidadejogadores, palavrapasse) 
     VALUES
-    ('relampato macqueen', 3, 0, 'kachow');";
+    ('relampato mcqueen', 3, 0, 'quackchow');";
 
     mysqli_query($conn, $sql);
 
@@ -359,6 +359,8 @@
     (19, '2023-11-19');";
 
     mysqli_query($conn, $sql);
+
+    // to-do: inserts do histórico, ver como pegar os ids
 
   if (mysqli_query($conn, $sql)) {
       echo "Table  created successfully<br>";
