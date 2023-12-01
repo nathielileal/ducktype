@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function() {
         function iniciarjogo() {
             if (!comecou) {
                 comecou = true;
-                tempodisponivel = 10;
+                tempodisponivel = 30;
                 score = 0;
                 palavraescrita.style.display = "initial";
                 entrada.style.display = "block";

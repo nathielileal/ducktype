@@ -66,7 +66,7 @@
         }
     } 
 
-    $sql = "SELECT nomeliga, quantidademaxjogadores, quantidadejogadores FROM liga;";
+    $sql = "SELECT nomeliga, quantidademaxjogadores, quantidadejogadores FROM liga GROUP BY idliga ORDER BY idliga ASC;";
     $result = mysqli_query($conn,$sql);
 
     if(!$result){
@@ -116,7 +116,7 @@
                                                 </div>
                                             </div>
                                             <div class="d-flex align-items-center">
-                                                <form class="col-md-9 mb-2" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="POST">
+                                                <form class="col-md-9 mb-2 d-flex align-items-center" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="POST">
                                                     <input required type="text" class="input form-control" id="form-palavra-chave" name="form-palavra-chave" placeholder="Insira a palavra-passe para acesso" value="">
                                                     <input type="hidden" name="form-nome-liga" value="<?php echo $ligas["nomeliga"] ?>">
                                                     <input type="hidden" name="form-qtde-max-jogadores" value="<?php echo $ligas["quantidademaxjogadores"] ?>">
